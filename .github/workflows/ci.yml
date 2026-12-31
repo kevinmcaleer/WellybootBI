@@ -31,7 +31,8 @@ jobs:
     # One job per browser, each split into shards that run in parallel. The suite is small for now; raise the
     # shard counts as it grows, keeping every job under about five minutes.
     name: Playwright tests in ${{ matrix.browser }} (${{ matrix.shard }} of ${{ matrix.shards }})
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: that is now 26.04, which the pinned Playwright can't install browsers on.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
